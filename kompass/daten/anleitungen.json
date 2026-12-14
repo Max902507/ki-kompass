@@ -1,0 +1,189 @@
+{
+  "programme": [
+    {
+      "id": "lmstudio",
+      "name": "LM Studio",
+      "url": "https://lmstudio.ai",
+      "level": 1,
+      "os": ["windows", "macos", "linux"],
+      "mac_intel": false,
+      "de": {
+        "kurz": "Alles mit der Maus, ohne Befehle. Ideal für Einsteiger.",
+        "pros": ["Komplett grafisch, kein Terminal nötig", "Zeigt beim Herunterladen an, ob ein Modell auf deinen PC passt", "Nutzt NVIDIA, AMD, Intel und Apple-Grafik"],
+        "cons": ["Kostenlos, aber kein Open-Source-Programm", "Auf Macs nur mit Apple-Chip (M1 und neuer)"]
+      },
+      "en": {
+        "kurz": "Everything with the mouse, no commands. Ideal for beginners.",
+        "pros": ["Fully graphical, no terminal needed", "Shows while downloading whether a model fits your PC", "Uses NVIDIA, AMD, Intel and Apple graphics"],
+        "cons": ["Free, but not open source", "On Macs only with an Apple chip (M1 or newer)"]
+      },
+      "schritte": [
+        {"bild": "browser", "url": "lmstudio.ai", "knopf": {"de": "Download", "en": "Download"},
+         "de": {"titel": "LM Studio herunterladen", "text": "Öffne lmstudio.ai im Browser. Die Seite erkennt dein System – klicke auf den großen Download-Knopf."},
+         "en": {"titel": "Download LM Studio", "text": "Open lmstudio.ai in your browser. The site detects your system – click the big download button."}},
+        {"bild": "installer", "nur": "windows", "datei": "LM-Studio-Setup.exe",
+         "de": {"titel": "Installieren", "text": "Öffne die heruntergeladene Datei (meist im Ordner „Downloads“) und klicke dich mit „Weiter“ durch. Fragt Windows nach Erlaubnis, bestätige mit „Ja“."},
+         "en": {"titel": "Install", "text": "Open the downloaded file (usually in “Downloads”) and click “Next” through the setup. If Windows asks for permission, confirm with “Yes”."}},
+        {"bild": "installer", "nur": "macos", "datei": "LM-Studio.dmg",
+         "de": {"titel": "Installieren", "text": "Öffne die .dmg-Datei und ziehe das LM-Studio-Symbol in den Ordner „Programme“. Starte es dann aus „Programme“."},
+         "en": {"titel": "Install", "text": "Open the .dmg file and drag the LM Studio icon into “Applications”. Then start it from “Applications”."}},
+        {"bild": "terminal", "nur": "linux", "befehl": "chmod +x ~/Downloads/LM-Studio-*.AppImage && ~/Downloads/LM-Studio-*.AppImage",
+         "de": {"titel": "Startbar machen und öffnen", "text": "Unter Linux kommt LM Studio als AppImage. Mache die Datei ausführbar und starte sie (Rechtsklick → Eigenschaften → „Als Programm ausführen“ oder mit diesem Befehl):"},
+         "en": {"titel": "Make executable and open", "text": "On Linux LM Studio comes as an AppImage. Make it executable and start it (right-click → Properties → “Allow executing” or with this command):"}},
+        {"bild": "app-suche", "app": "LM Studio", "suche": "{search}",
+         "de": {"titel": "Modell suchen", "text": "Klicke links auf das Lupen-Symbol („Discover“ / „Entdecken“). Tippe oben in die Suche: {search}"},
+         "en": {"titel": "Search the model", "text": "Click the magnifier icon on the left (“Discover”). Type into the search at the top: {search}"}},
+        {"bild": "app-download", "app": "LM Studio",
+         "de": {"titel": "Herunterladen", "text": "Wähle das passende Ergebnis und klicke auf „Download“. LM Studio markiert grün, was auf deinen PC passt. Der Download dauert je nach Größe ({size}) einige Minuten."},
+         "en": {"titel": "Download", "text": "Pick the matching result and click “Download”. LM Studio marks in green what fits your PC. The download takes a few minutes depending on size ({size})."}},
+        {"bild": "app-chat", "app": "LM Studio",
+         "de": {"titel": "Modell laden und losschreiben", "text": "Klicke links auf die Sprechblase („Chat“). Wähle oben bei „Select a model to load“ dein Modell aus. Jetzt unten eine Frage eintippen – fertig!"},
+         "en": {"titel": "Load the model and start chatting", "text": "Click the speech bubble on the left (“Chat”). At the top under “Select a model to load” pick your model. Type a question at the bottom – done!"}}
+      ]
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "url": "https://ollama.com",
+      "level": 1,
+      "os": ["windows", "macos", "linux"],
+      "mac_intel": true,
+      "de": {
+        "kurz": "Der verbreitetste Weg. Eigene Chat-App plus ein einziger Befehl. Viele andere Programme bauen darauf auf.",
+        "pros": ["Open Source und kostenlos", "Mit einem Befehl ist jedes Modell installiert", "Läuft im Hintergrund – andere Apps (z. B. Open WebUI, VS Code) können es nutzen"],
+        "cons": ["Für manche Funktionen braucht man das Terminal", "AMD-Grafikkarten nicht alle unterstützt"]
+      },
+      "en": {
+        "kurz": "The most widespread way. Its own chat app plus a single command. Many other apps build on it.",
+        "pros": ["Open source and free", "One command installs any model", "Runs in the background – other apps (e.g. Open WebUI, VS Code) can use it"],
+        "cons": ["Some features need the terminal", "Not every AMD graphics card is supported"]
+      },
+      "schritte": [
+        {"bild": "browser", "url": "ollama.com/download", "knopf": {"de": "Download", "en": "Download"},
+         "de": {"titel": "Ollama herunterladen", "text": "Öffne ollama.com/download und wähle dein System aus."},
+         "en": {"titel": "Download Ollama", "text": "Open ollama.com/download and choose your system."}},
+        {"bild": "installer", "nur": "windows", "datei": "OllamaSetup.exe",
+         "de": {"titel": "Installieren", "text": "Öffne „OllamaSetup.exe“ und klicke auf „Install“. Danach sitzt Ollama unten rechts neben der Uhr und das Ollama-Fenster öffnet sich."},
+         "en": {"titel": "Install", "text": "Open “OllamaSetup.exe” and click “Install”. Afterwards Ollama sits next to the clock at the bottom right and the Ollama window opens."}},
+        {"bild": "installer", "nur": "macos", "datei": "Ollama.dmg",
+         "de": {"titel": "Installieren", "text": "Öffne die heruntergeladene Datei und ziehe Ollama in den Ordner „Programme“. Starte Ollama – oben in der Menüleiste erscheint ein Lama-Symbol."},
+         "en": {"titel": "Install", "text": "Open the downloaded file and drag Ollama into “Applications”. Start Ollama – a llama icon appears in the menu bar."}},
+        {"bild": "terminal", "nur": "linux", "befehl": "curl -fsSL https://ollama.com/install.sh | sh",
+         "de": {"titel": "Installieren", "text": "Öffne ein Terminal und füge diesen Befehl ein. Er lädt das offizielle Installationsskript von ollama.com:"},
+         "en": {"titel": "Install", "text": "Open a terminal and paste this command. It runs the official install script from ollama.com:"}},
+        {"bild": "terminal", "befehl": "ollama run {tag}",
+         "de": {"titel": "Modell laden und starten", "text": "Öffne ein Terminal (Windows: Start-Taste, „Terminal“ tippen, Enter) und füge diesen Befehl ein. Beim ersten Mal wird das Modell ({size}) heruntergeladen, danach kannst du direkt im Terminal schreiben:"},
+         "en": {"titel": "Download and start the model", "text": "Open a terminal (Windows: Start key, type “Terminal”, Enter) and paste this command. The first time it downloads the model ({size}), then you can chat right in the terminal:"}},
+        {"bild": "app-chat", "app": "Ollama", "nicht": "linux",
+         "de": {"titel": "Oder bequem in der Ollama-App", "text": "Statt Terminal: Öffne das Ollama-Fenster, wähle unten rechts im Modell-Menü „{tag}“ und schreibe los. Fehlt das Modell, lädt Ollama es beim ersten Senden selbst herunter."},
+         "en": {"titel": "Or comfortably in the Ollama app", "text": "Instead of the terminal: open the Ollama window, choose “{tag}” in the model menu at the bottom right and start typing. If the model is missing, Ollama downloads it on first send."}},
+        {"bild": "terminal", "befehl": "/bye",
+         "de": {"titel": "Beenden", "text": "Im Terminal beendest du das Gespräch mit /bye. Ollama selbst läuft unauffällig im Hintergrund weiter."},
+         "en": {"titel": "Quit", "text": "In the terminal you end the chat with /bye. Ollama itself keeps running quietly in the background."}}
+      ]
+    },
+    {
+      "id": "jan",
+      "name": "Jan",
+      "url": "https://jan.ai",
+      "level": 1,
+      "os": ["windows", "macos", "linux"],
+      "mac_intel": false,
+      "de": {
+        "kurz": "Open-Source-Alternative zu LM Studio, sieht aus wie ChatGPT.",
+        "pros": ["Open Source und kostenlos", "Aufgeräumte Oberfläche wie ChatGPT", "Alles bleibt auf deinem Rechner"],
+        "cons": ["Etwas weniger Einstellungen als LM Studio", "Neue Modelle erscheinen manchmal später im Hub"]
+      },
+      "en": {
+        "kurz": "Open-source alternative to LM Studio that looks like ChatGPT.",
+        "pros": ["Open source and free", "Tidy ChatGPT-like interface", "Everything stays on your computer"],
+        "cons": ["Fewer settings than LM Studio", "New models sometimes show up later in the hub"]
+      },
+      "schritte": [
+        {"bild": "browser", "url": "jan.ai", "knopf": {"de": "Download", "en": "Download"},
+         "de": {"titel": "Jan herunterladen", "text": "Öffne jan.ai und klicke auf „Download“ für dein System."},
+         "en": {"titel": "Download Jan", "text": "Open jan.ai and click “Download” for your system."}},
+        {"bild": "installer", "datei": "Jan-Installer",
+         "de": {"titel": "Installieren", "text": "Öffne die heruntergeladene Datei und folge den Anweisungen (Mac: in „Programme“ ziehen; Linux: .deb doppelklicken oder AppImage ausführbar machen)."},
+         "en": {"titel": "Install", "text": "Open the downloaded file and follow the steps (Mac: drag into “Applications”; Linux: double-click the .deb or make the AppImage executable)."}},
+        {"bild": "app-suche", "app": "Jan", "suche": "{search}",
+         "de": {"titel": "Modell im Hub suchen", "text": "Klicke links auf „Hub“ und suche nach: {search}"},
+         "en": {"titel": "Find the model in the Hub", "text": "Click “Hub” on the left and search for: {search}"}},
+        {"bild": "app-download", "app": "Jan",
+         "de": {"titel": "Herunterladen", "text": "Klicke beim Modell auf „Download“ und warte, bis es fertig ist ({size})."},
+         "en": {"titel": "Download", "text": "Click “Download” on the model and wait until it finishes ({size})."}},
+        {"bild": "app-chat", "app": "Jan",
+         "de": {"titel": "Chatten", "text": "Starte oben links einen neuen Chat, wähle das Modell aus und schreibe deine erste Frage."},
+         "en": {"titel": "Chat", "text": "Start a new chat at the top left, choose the model and write your first question."}}
+      ]
+    },
+    {
+      "id": "gpt4all",
+      "name": "GPT4All",
+      "url": "https://www.nomic.ai/gpt4all",
+      "level": 1,
+      "os": ["windows", "macos", "linux"],
+      "mac_intel": true,
+      "de": {
+        "kurz": "Einfaches Programm, das auch mit eigenen Dokumenten (PDF, Word) chatten kann.",
+        "pros": ["Open Source und kostenlos", "„LocalDocs“: Fragen zu eigenen Dateien stellen", "Läuft auch auf älteren Rechnern"],
+        "cons": ["Wird seltener aktualisiert", "Die neuesten Modelle findet man nicht immer"]
+      },
+      "en": {
+        "kurz": "Simple app that can also chat with your own documents (PDF, Word).",
+        "pros": ["Open source and free", "“LocalDocs”: ask questions about your own files", "Also runs on older computers"],
+        "cons": ["Updated less often", "The newest models are not always available"]
+      },
+      "schritte": [
+        {"bild": "browser", "url": "nomic.ai/gpt4all", "knopf": {"de": "Download", "en": "Download"},
+         "de": {"titel": "GPT4All herunterladen", "text": "Öffne nomic.ai/gpt4all und lade das Installationsprogramm für dein System."},
+         "en": {"titel": "Download GPT4All", "text": "Open nomic.ai/gpt4all and download the installer for your system."}},
+        {"bild": "installer", "datei": "gpt4all-installer",
+         "de": {"titel": "Installieren", "text": "Starte das Installationsprogramm und klicke dich mit „Weiter“ durch. Es lädt die Programmteile aus dem Internet nach."},
+         "en": {"titel": "Install", "text": "Start the installer and click “Next” through it. It downloads the program parts from the internet."}},
+        {"bild": "app-suche", "app": "GPT4All", "suche": "{search}",
+         "de": {"titel": "Modell hinzufügen", "text": "Klicke links auf „Models“ → „+ Add Model“. Suche (Bereich „HuggingFace“) nach: {search}"},
+         "en": {"titel": "Add a model", "text": "Click “Models” on the left → “+ Add Model”. Search (“HuggingFace” tab) for: {search}"}},
+        {"bild": "app-download", "app": "GPT4All",
+         "de": {"titel": "Herunterladen", "text": "Klicke auf „Download“. Tipp: Wähle eine Datei mit „Q4_K_M“ im Namen – das ist der beste Kompromiss aus Größe und Qualität."},
+         "en": {"titel": "Download", "text": "Click “Download”. Tip: choose a file with “Q4_K_M” in its name – the best balance of size and quality."}},
+        {"bild": "app-chat", "app": "GPT4All",
+         "de": {"titel": "Chatten", "text": "Wechsle zu „Chats“, wähle oben das Modell aus und schreibe los."},
+         "en": {"titel": "Chat", "text": "Switch to “Chats”, choose the model at the top and start typing."}}
+      ]
+    },
+    {
+      "id": "openwebui",
+      "name": "Open WebUI",
+      "url": "https://openwebui.com",
+      "level": 3,
+      "requires": "ollama",
+      "os": ["windows", "macos", "linux"],
+      "mac_intel": true,
+      "de": {
+        "kurz": "Für Fortgeschrittene: eine ChatGPT-ähnliche Weboberfläche für Ollama – auch fürs Handy im Heimnetz.",
+        "pros": ["Sieht aus und fühlt sich an wie ChatGPT", "Mehrere Benutzer, Dokumente hochladen, Websuche", "Im ganzen Heimnetz nutzbar"],
+        "cons": ["Braucht Ollama und zusätzlich Docker oder Python 3.11", "Einrichtung dauert länger"]
+      },
+      "en": {
+        "kurz": "For advanced users: a ChatGPT-like web interface for Ollama – also for your phone on the home network.",
+        "pros": ["Looks and feels like ChatGPT", "Multiple users, document upload, web search", "Usable across your home network"],
+        "cons": ["Needs Ollama plus Docker or Python 3.11", "Takes longer to set up"]
+      },
+      "schritte": [
+        {"bild": "hinweis",
+         "de": {"titel": "Zuerst Ollama einrichten", "text": "Open WebUI ist nur die Oberfläche. Richte zuerst Ollama mit deinem Modell ein (Anleitung „Ollama“) und teste es mit: ollama run {tag}"},
+         "en": {"titel": "Set up Ollama first", "text": "Open WebUI is only the interface. First set up Ollama with your model (guide “Ollama”) and test it with: ollama run {tag}"}},
+        {"bild": "terminal", "befehl": "docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main",
+         "de": {"titel": "Weg A: mit Docker (empfohlen)", "text": "Ist Docker Desktop installiert, starte Open WebUI mit diesem Befehl. Danach im Browser öffnen: http://localhost:3000"},
+         "en": {"titel": "Option A: with Docker (recommended)", "text": "If Docker Desktop is installed, start Open WebUI with this command. Then open in your browser: http://localhost:3000"}},
+        {"bild": "terminal", "befehl": "pip install open-webui && open-webui serve",
+         "de": {"titel": "Weg B: mit Python 3.11", "text": "Ohne Docker geht es mit Python 3.11. Danach im Browser öffnen: http://localhost:8080"},
+         "en": {"titel": "Option B: with Python 3.11", "text": "Without Docker, use Python 3.11. Then open in your browser: http://localhost:8080"}},
+        {"bild": "app-chat", "app": "Open WebUI",
+         "de": {"titel": "Konto anlegen und chatten", "text": "Beim ersten Aufruf legst du ein Konto an – es bleibt nur auf deinem Rechner. Oben links das Modell „{tag}“ wählen und loslegen."},
+         "en": {"titel": "Create an account and chat", "text": "On first visit you create an account – it stays on your computer only. Pick the model “{tag}” at the top left and start."}}
+      ]
+    }
+  ]
+}

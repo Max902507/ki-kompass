@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Kompass</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f6f3ec' stroke='%231d2433' stroke-width='3'/%3E%3Cpath d='M16 5l4 11h-8z' fill='%23c8412b'/%3E%3Cpath d='M16 27l-4-11h8z' fill='%231d2433'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt" data-t="skip">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="marke">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M20 7l5 13h-10z" fill="var(--rot)"/>
+      <path d="M20 33l-5-13h10z" fill="currentColor"/>
+      <circle cx="20" cy="20" r="2" fill="var(--papier)"/>
+    </svg>
+    <div>
+      <div class="name">KI-Kompass</div>
+      <div class="claim" data-t="claim">Die passende KI für deinen PC</div>
+    </div>
+  </div>
+  <div class="kopf-rechts">
+    <div class="sprache" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="knopf leise" id="beenden" data-t="quit">Beenden</button>
+  </div>
+</header>
+
+<nav class="schritte" aria-label="Schritte" id="schritte"></nav>
+
+<main id="inhalt" tabindex="-1"></main>
+
+<footer class="fuss">
+  <span id="fuss-text"></span>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialog-titel">
+  <form method="dialog">
+    <h2 id="dialog-titel"></h2>
+    <div id="dialog-text"></div>
+    <button class="knopf" value="ok" data-t="close">Verstanden</button>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

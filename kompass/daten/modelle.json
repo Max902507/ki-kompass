@@ -1,0 +1,395 @@
+{
+  "stand": "2026-12-12",
+  "hinweis_de": "Größen = Download der Standard-Variante bei Ollama (Stand siehe oben). Qualität = Einschätzung des KI-Kompass auf einer Skala von 1 bis 10, kein offizieller Testwert.",
+  "hinweis_en": "Sizes = download of the default variant on Ollama (see date above). Quality = KI-Kompass estimate on a 1–10 scale, not an official benchmark.",
+  "familien": [
+    {
+      "id": "qwen3.5",
+      "name": "Qwen 3.5",
+      "maker": "Alibaba (Qwen)",
+      "country": "CN",
+      "license": "Apache 2.0",
+      "year": 2026,
+      "features": ["vision", "tools", "thinking"],
+      "use": {"alltag": 1.0, "code": 0.85, "bilder": 0.9, "denken": 0.95, "deutsch": 0.95},
+      "de": {
+        "summary": "Sehr starke Allround-Familie von Alibaba mit vielen Größen – vom Winzling bis zum Großmodell. Versteht auch Bilder und kann vor der Antwort „nachdenken“.",
+        "pros": ["Für die Größe sehr klug, auch auf Deutsch", "Versteht Bilder (Fotos, Screenshots, Dokumente)", "Große Auswahl an Größen für jeden PC", "Freie Lizenz (Apache 2.0)"],
+        "cons": ["Denkmodus macht Antworten langsamer", "Stammt aus China – manche politischen Themen werden ausweichend beantwortet"],
+        "ideal": "Wer ein Modell für fast alles will."
+      },
+      "en": {
+        "summary": "Very strong all-round family from Alibaba in many sizes, from tiny to large. Understands images and can “think” before answering.",
+        "pros": ["Very smart for its size, also in German", "Understands images (photos, screenshots, documents)", "Many sizes for every PC", "Permissive license (Apache 2.0)"],
+        "cons": ["Thinking mode makes answers slower", "Made in China – some political topics get evasive answers"],
+        "ideal": "Anyone who wants one model for almost everything."
+      },
+      "variants": [
+        {"tag": "qwen3.5:0.8b", "params_b": 0.8, "size_gb": 1.3, "quality": 2.5, "search": "Qwen3.5 0.8B"},
+        {"tag": "qwen3.5:2b", "params_b": 2, "size_gb": 3.1, "quality": 4, "search": "Qwen3.5 2B"},
+        {"tag": "qwen3.5:4b", "params_b": 4, "size_gb": 4.0, "quality": 5.5, "search": "Qwen3.5 4B"},
+        {"tag": "qwen3.5:9b", "params_b": 9, "size_gb": 7.6, "quality": 7, "search": "Qwen3.5 9B"},
+        {"tag": "qwen3.5:27b", "params_b": 27, "size_gb": 20, "quality": 8.5, "search": "Qwen3.5 27B"},
+        {"tag": "qwen3.5:35b", "params_b": 35, "active_b": 3, "size_gb": 22, "quality": 8, "search": "Qwen3.5 35B A3B"},
+        {"tag": "qwen3.5:122b", "params_b": 122, "active_b": 10, "size_gb": 81, "quality": 9, "search": "Qwen3.5 122B A10B"}
+      ]
+    },
+    {
+      "id": "gemma4",
+      "name": "Gemma 4",
+      "maker": "Google",
+      "country": "US",
+      "license": "Gemma",
+      "year": 2026,
+      "features": ["vision", "tools", "thinking", "audio"],
+      "use": {"alltag": 1.0, "code": 0.75, "bilder": 1.0, "denken": 0.85, "deutsch": 1.0},
+      "de": {
+        "summary": "Neueste offene Modellfamilie von Google. Versteht Text, Bilder und bei den kleinen Varianten sogar Sprache/Audio.",
+        "pros": ["Sehr gutes Deutsch und angenehmer Schreibstil", "Versteht Bilder; kleine Varianten auch Audio", "Gut für Laptops (Varianten e2b/e4b)"],
+        "cons": ["Die kleinen „e“-Varianten brauchen mehr Speicher, als der Name vermuten lässt", "Eigene Google-Lizenz mit Nutzungsregeln"],
+        "ideal": "Texte schreiben, Fragen beantworten, Bilder beschreiben."
+      },
+      "en": {
+        "summary": "Google's newest open model family. Understands text, images and – in the small variants – even speech/audio.",
+        "pros": ["Very good German and pleasant writing style", "Understands images; small variants also audio", "Good for laptops (e2b/e4b)"],
+        "cons": ["The small “e” variants need more memory than the name suggests", "Own Google license with usage rules"],
+        "ideal": "Writing, answering questions, describing images."
+      },
+      "variants": [
+        {"tag": "gemma4:e2b", "params_b": 5, "size_gb": 7.5, "quality": 4.5, "search": "Gemma 4 E2B"},
+        {"tag": "gemma4:e4b", "params_b": 8, "size_gb": 9.5, "quality": 5.5, "search": "Gemma 4 E4B"},
+        {"tag": "gemma4:12b", "params_b": 12, "size_gb": 8.0, "quality": 7, "search": "Gemma 4 12B"},
+        {"tag": "gemma4:26b", "params_b": 26, "size_gb": 19, "quality": 8, "search": "Gemma 4 26B"},
+        {"tag": "gemma4:31b", "params_b": 31, "size_gb": 20, "quality": 8.5, "search": "Gemma 4 31B"}
+      ]
+    },
+    {
+      "id": "qwen-neu",
+      "name": "Qwen 3.8 / Qwen 4",
+      "maker": "Alibaba (Qwen)",
+      "country": "CN",
+      "license": "Apache 2.0",
+      "year": 2026,
+      "features": ["vision", "tools", "thinking"],
+      "use": {"alltag": 1.0, "code": 0.95, "bilder": 0.9, "denken": 1.0, "deutsch": 0.9},
+      "de": {
+        "summary": "Die allerneuesten Qwen-Modelle (Ende 2026). Nur in großen Ausführungen erhältlich – für starke PCs mit viel Speicher.",
+        "pros": ["Aktueller Spitzenstand bei offenen Modellen", "Qwen 4 (35b-a3b) ist trotz Größe schnell, weil pro Wort nur ein kleiner Teil rechnet", "Versteht Bilder, kann nachdenken"],
+        "cons": ["Braucht 20–40 GB Speicher", "Sehr neu: Programme und Anleitungen ziehen teils erst nach"],
+        "ideal": "Leistungsstarke PCs, die das Beste wollen."
+      },
+      "en": {
+        "summary": "The very newest Qwen models (late 2026). Only available in large sizes – for strong PCs with lots of memory.",
+        "pros": ["Current top level for open models", "Qwen 4 (35b-a3b) is fast despite its size because only a small part works per word", "Understands images, can think"],
+        "cons": ["Needs 20–40 GB of memory", "Very new: apps and guides may lag behind"],
+        "ideal": "Powerful PCs that want the best."
+      },
+      "variants": [
+        {"tag": "qwen3.8:27b", "params_b": 27, "size_gb": 18, "quality": 9, "search": "Qwen3.8 27B"},
+        {"tag": "qwen4:35b-a3b", "params_b": 35, "active_b": 3, "size_gb": 37, "quality": 9, "search": "Qwen4 35B A3B"}
+      ]
+    },
+    {
+      "id": "gpt-oss",
+      "name": "gpt-oss",
+      "maker": "OpenAI",
+      "country": "US",
+      "license": "Apache 2.0",
+      "year": 2025,
+      "features": ["tools", "thinking"],
+      "use": {"alltag": 0.9, "code": 0.9, "bilder": 0, "denken": 1.0, "deutsch": 0.8},
+      "de": {
+        "summary": "Das offene Modell vom ChatGPT-Hersteller OpenAI. Denkt vor der Antwort nach und ist stark bei Logik, Mathe und Technik.",
+        "pros": ["Stark bei Logik, Mathe und Programmieren", "Schnell, weil pro Wort nur ein kleiner Teil rechnet (MoE)", "Freie Lizenz (Apache 2.0)"],
+        "cons": ["Versteht keine Bilder", "Braucht mindestens ca. 16 GB Speicher", "Deutsch gut, aber etwas steifer als Gemma/Qwen"],
+        "ideal": "Technik, Lernen, knifflige Fragen."
+      },
+      "en": {
+        "summary": "The open model from ChatGPT maker OpenAI. Thinks before answering and is strong at logic, maths and technical topics.",
+        "pros": ["Strong at logic, maths and coding", "Fast because only a small part works per word (MoE)", "Permissive license (Apache 2.0)"],
+        "cons": ["No image understanding", "Needs at least about 16 GB of memory", "Good German, but a bit stiffer than Gemma/Qwen"],
+        "ideal": "Tech, learning, tricky questions."
+      },
+      "variants": [
+        {"tag": "gpt-oss:20b", "params_b": 21, "active_b": 3.6, "size_gb": 14, "quality": 7.5, "search": "gpt-oss 20b"},
+        {"tag": "gpt-oss:120b", "params_b": 117, "active_b": 5.1, "size_gb": 65, "quality": 8.5, "search": "gpt-oss 120b"}
+      ]
+    },
+    {
+      "id": "gemma3",
+      "name": "Gemma 3",
+      "maker": "Google",
+      "country": "US",
+      "license": "Gemma",
+      "year": 2025,
+      "features": ["vision"],
+      "use": {"alltag": 1.0, "code": 0.6, "bilder": 0.9, "denken": 0.6, "deutsch": 1.0},
+      "de": {
+        "summary": "Bewährte Google-Familie, sehr verbreitet und überall gut unterstützt. Gutes Deutsch, versteht Bilder (ab 4b).",
+        "pros": ["Läuft in jedem Programm problemlos", "Gutes Deutsch, freundlicher Ton", "Versteht Bilder (ab 4b)"],
+        "cons": ["Vom Nachfolger Gemma 4 überholt", "Schwächer bei Logik und Mathe"],
+        "ideal": "Sicherer Einstieg, ältere Programme."
+      },
+      "en": {
+        "summary": "Proven Google family, very widespread and well supported everywhere. Good German, understands images (4b and up).",
+        "pros": ["Runs without trouble in every app", "Good German, friendly tone", "Understands images (4b and up)"],
+        "cons": ["Surpassed by its successor Gemma 4", "Weaker at logic and maths"],
+        "ideal": "Safe start, older apps."
+      },
+      "variants": [
+        {"tag": "gemma3:1b", "params_b": 1, "size_gb": 0.8, "quality": 2, "search": "Gemma 3 1B", "no_vision": true},
+        {"tag": "gemma3:4b", "params_b": 4, "size_gb": 3.4, "quality": 4, "search": "Gemma 3 4B"},
+        {"tag": "gemma3:12b", "params_b": 12, "size_gb": 8.2, "quality": 6, "search": "Gemma 3 12B"},
+        {"tag": "gemma3:27b", "params_b": 27, "size_gb": 17, "quality": 7, "search": "Gemma 3 27B"}
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen 3",
+      "maker": "Alibaba (Qwen)",
+      "country": "CN",
+      "license": "Apache 2.0",
+      "year": 2025,
+      "features": ["tools", "thinking"],
+      "use": {"alltag": 0.9, "code": 0.85, "bilder": 0, "denken": 0.95, "deutsch": 0.8},
+      "de": {
+        "summary": "Vorgänger von Qwen 3.5, sehr verbreitet. Gut bei Logik und Programmieren, kann nachdenken.",
+        "pros": ["Gut bei Logik und Programmieren", "30b-Variante ist schnell (MoE)", "Freie Lizenz"],
+        "cons": ["Versteht keine Bilder", "Von Qwen 3.5 überholt", "Denkmodus kann langatmig sein"],
+        "ideal": "Wer schon damit arbeitet oder ältere Programme nutzt."
+      },
+      "en": {
+        "summary": "Predecessor of Qwen 3.5, very widespread. Good at logic and coding, can think.",
+        "pros": ["Good at logic and coding", "30b variant is fast (MoE)", "Permissive license"],
+        "cons": ["No image understanding", "Surpassed by Qwen 3.5", "Thinking mode can be long-winded"],
+        "ideal": "People already using it or older apps."
+      },
+      "variants": [
+        {"tag": "qwen3:1.7b", "params_b": 1.7, "size_gb": 1.4, "quality": 3, "search": "Qwen3 1.7B"},
+        {"tag": "qwen3:4b", "params_b": 4, "size_gb": 2.5, "quality": 4.5, "search": "Qwen3 4B"},
+        {"tag": "qwen3:8b", "params_b": 8, "size_gb": 5.2, "quality": 5.5, "search": "Qwen3 8B"},
+        {"tag": "qwen3:14b", "params_b": 14, "size_gb": 9.3, "quality": 6.5, "search": "Qwen3 14B"},
+        {"tag": "qwen3:30b", "params_b": 30, "active_b": 3.3, "size_gb": 19, "quality": 7, "search": "Qwen3 30B A3B"},
+        {"tag": "qwen3:32b", "params_b": 32, "size_gb": 20, "quality": 7.5, "search": "Qwen3 32B"}
+      ]
+    },
+    {
+      "id": "llama",
+      "name": "Llama 3",
+      "maker": "Meta",
+      "country": "US",
+      "license": "Llama Community",
+      "year": 2024,
+      "features": ["tools"],
+      "use": {"alltag": 0.9, "code": 0.6, "bilder": 0, "denken": 0.6, "deutsch": 0.75},
+      "de": {
+        "summary": "Die bekannteste offene Modellfamilie (Meta/Facebook). Die meistgeladenen Modelle überhaupt – riesige Community, aber nicht mehr die neueste Technik.",
+        "pros": ["Extrem verbreitet: zu jeder Frage gibt es Anleitungen", "Die 1b/3b-Varianten laufen auch auf schwachen Laptops", "Zuverlässig und berechenbar"],
+        "cons": ["Deutlich älter als Qwen 3.5 oder Gemma 4", "Deutsch nur mittelmäßig", "Lizenz mit Einschränkungen für sehr große Firmen"],
+        "ideal": "Schwache PCs (1b/3b) und Lernzwecke."
+      },
+      "en": {
+        "summary": "The best-known open model family (Meta/Facebook). The most downloaded models of all – huge community, but no longer the newest tech.",
+        "pros": ["Extremely widespread: guides for every question", "1b/3b run even on weak laptops", "Reliable and predictable"],
+        "cons": ["Clearly older than Qwen 3.5 or Gemma 4", "German only average", "License restricts very large companies"],
+        "ideal": "Weak PCs (1b/3b) and learning."
+      },
+      "variants": [
+        {"tag": "llama3.2:1b", "params_b": 1, "size_gb": 1.3, "quality": 1.5, "search": "Llama 3.2 1B Instruct"},
+        {"tag": "llama3.2:3b", "params_b": 3, "size_gb": 2.0, "quality": 3, "search": "Llama 3.2 3B Instruct"},
+        {"tag": "llama3.1:8b", "params_b": 8, "size_gb": 4.9, "quality": 4.5, "search": "Llama 3.1 8B Instruct"},
+        {"tag": "llama3.3:70b", "params_b": 70, "size_gb": 43, "quality": 7, "search": "Llama 3.3 70B Instruct"}
+      ]
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "maker": "Mistral AI",
+      "country": "FR",
+      "license": "Apache 2.0",
+      "year": 2025,
+      "features": ["tools", "vision"],
+      "use": {"alltag": 0.95, "code": 0.7, "bilder": 0.7, "denken": 0.7, "deutsch": 0.95},
+      "de": {
+        "summary": "Europäische Modelle aus Frankreich. Mistral Small 3.2 ist ein starker Allrounder mit gutem Deutsch.",
+        "pros": ["Aus der EU", "Gutes Deutsch und sachlicher Stil", "Mistral Small 3.2 versteht auch Bilder", "Freie Lizenz (Apache 2.0)"],
+        "cons": ["Mistral 7B ist inzwischen veraltet", "Small 3.2 braucht ca. 16 GB Speicher"],
+        "ideal": "Wer Wert auf ein europäisches Modell legt."
+      },
+      "en": {
+        "summary": "European models from France. Mistral Small 3.2 is a strong all-rounder with good German.",
+        "pros": ["Made in the EU", "Good German and factual style", "Mistral Small 3.2 also understands images", "Permissive license (Apache 2.0)"],
+        "cons": ["Mistral 7B is outdated by now", "Small 3.2 needs about 16 GB of memory"],
+        "ideal": "People who prefer a European model."
+      },
+      "variants": [
+        {"tag": "mistral:7b", "params_b": 7, "size_gb": 4.4, "quality": 3.5, "search": "Mistral 7B Instruct v0.3", "no_vision": true},
+        {"tag": "mistral-nemo:12b", "params_b": 12, "size_gb": 7.1, "quality": 5, "search": "Mistral Nemo Instruct", "no_vision": true},
+        {"tag": "mistral-small3.2:24b", "params_b": 24, "size_gb": 15, "quality": 7, "search": "Mistral Small 3.2 24B"}
+      ]
+    },
+    {
+      "id": "phi4",
+      "name": "Phi-4",
+      "maker": "Microsoft",
+      "country": "US",
+      "license": "MIT",
+      "year": 2025,
+      "features": [],
+      "use": {"alltag": 0.75, "code": 0.8, "bilder": 0, "denken": 0.9, "deutsch": 0.6},
+      "de": {
+        "summary": "Kompakte Modelle von Microsoft, trainiert vor allem auf Lehrbuch-Wissen. Gut bei Mathe und Logik, weniger bei lockeren Gesprächen.",
+        "pros": ["Gut bei Mathe, Logik und Erklärungen", "Sehr freie MIT-Lizenz", "Phi-4-mini läuft auf schwachen PCs"],
+        "cons": ["Deutsch nur mittelmäßig", "Wenig Allgemeinwissen zu Alltagsthemen", "Versteht keine Bilder"],
+        "ideal": "Schule, Lernen, Mathe."
+      },
+      "en": {
+        "summary": "Compact Microsoft models, trained mainly on textbook-style data. Good at maths and logic, less so at casual chat.",
+        "pros": ["Good at maths, logic and explanations", "Very permissive MIT license", "Phi-4-mini runs on weak PCs"],
+        "cons": ["German only average", "Little everyday knowledge", "No image understanding"],
+        "ideal": "School, learning, maths."
+      },
+      "variants": [
+        {"tag": "phi4-mini:3.8b", "params_b": 3.8, "size_gb": 2.5, "quality": 3.5, "search": "Phi-4 mini instruct"},
+        {"tag": "phi4:14b", "params_b": 14, "size_gb": 9.1, "quality": 6, "search": "Phi-4"}
+      ]
+    },
+    {
+      "id": "deepseek-r1",
+      "name": "DeepSeek-R1",
+      "maker": "DeepSeek",
+      "country": "CN",
+      "license": "MIT",
+      "year": 2025,
+      "features": ["tools", "thinking"],
+      "use": {"alltag": 0.6, "code": 0.75, "bilder": 0, "denken": 1.0, "deutsch": 0.55},
+      "de": {
+        "summary": "Berühmtes „Denk-Modell“: schreibt erst seine Gedanken auf und antwortet dann. Die lokalen Größen sind verkleinerte Fassungen (Destillate) des großen DeepSeek-R1.",
+        "pros": ["Man sieht, wie die KI nachdenkt", "Stark bei Mathe- und Logikaufgaben", "Sehr freie MIT-Lizenz"],
+        "cons": ["Lange Denkphase: Antworten dauern", "Für einfache Fragen und Deutsch weniger geeignet", "Lokale Versionen sind nicht das „echte“ große R1"],
+        "ideal": "Rätsel, Mathe, Schritt-für-Schritt-Lösungen."
+      },
+      "en": {
+        "summary": "Famous “reasoning model”: writes down its thoughts first, then answers. The local sizes are distilled versions of the big DeepSeek-R1.",
+        "pros": ["You can watch the AI think", "Strong at maths and logic tasks", "Very permissive MIT license"],
+        "cons": ["Long thinking phase: answers take time", "Less suited for simple questions and German", "Local versions are not the “real” big R1"],
+        "ideal": "Puzzles, maths, step-by-step solutions."
+      },
+      "variants": [
+        {"tag": "deepseek-r1:1.5b", "params_b": 1.5, "size_gb": 1.1, "quality": 2, "search": "DeepSeek R1 Distill Qwen 1.5B"},
+        {"tag": "deepseek-r1:8b", "params_b": 8, "size_gb": 5.2, "quality": 5, "search": "DeepSeek R1 0528 Qwen3 8B"},
+        {"tag": "deepseek-r1:14b", "params_b": 14, "size_gb": 9.0, "quality": 6, "search": "DeepSeek R1 Distill Qwen 14B"},
+        {"tag": "deepseek-r1:32b", "params_b": 32, "size_gb": 20, "quality": 7, "search": "DeepSeek R1 Distill Qwen 32B"},
+        {"tag": "deepseek-r1:70b", "params_b": 70, "size_gb": 43, "quality": 7.5, "search": "DeepSeek R1 Distill Llama 70B"}
+      ]
+    },
+    {
+      "id": "coder",
+      "name": "Qwen Coder",
+      "maker": "Alibaba (Qwen)",
+      "country": "CN",
+      "license": "Apache 2.0",
+      "year": 2025,
+      "features": ["tools"],
+      "use": {"alltag": 0.4, "code": 1.0, "bilder": 0, "denken": 0.6, "deutsch": 0.5},
+      "de": {
+        "summary": "Spezialisten fürs Programmieren. Schreiben, erklären und reparieren Code in vielen Sprachen und lassen sich in Editoren wie VS Code einbinden.",
+        "pros": ["Sehr gut bei Code in vielen Programmiersprachen", "Kleine Varianten für Code-Vervollständigung im Editor", "Qwen3-Coder 30b ist schnell (MoE)"],
+        "cons": ["Für normale Gespräche schwächer", "Deutsch nur ausreichend"],
+        "ideal": "Programmieren, Skripte, Fehler finden."
+      },
+      "en": {
+        "summary": "Coding specialists. Write, explain and fix code in many languages and plug into editors like VS Code.",
+        "pros": ["Very good at code in many languages", "Small variants for code completion in the editor", "Qwen3-Coder 30b is fast (MoE)"],
+        "cons": ["Weaker at normal conversation", "German only adequate"],
+        "ideal": "Programming, scripts, finding bugs."
+      },
+      "variants": [
+        {"tag": "qwen2.5-coder:1.5b", "params_b": 1.5, "size_gb": 1.0, "quality": 3, "search": "Qwen2.5 Coder 1.5B Instruct"},
+        {"tag": "qwen2.5-coder:7b", "params_b": 7, "size_gb": 4.7, "quality": 5.5, "search": "Qwen2.5 Coder 7B Instruct"},
+        {"tag": "qwen2.5-coder:14b", "params_b": 14, "size_gb": 9.0, "quality": 6.5, "search": "Qwen2.5 Coder 14B Instruct"},
+        {"tag": "qwen3-coder:30b", "params_b": 30, "active_b": 3.3, "size_gb": 19, "quality": 8, "search": "Qwen3 Coder 30B A3B"},
+        {"tag": "qwen2.5-coder:32b", "params_b": 32, "size_gb": 20, "quality": 7.5, "search": "Qwen2.5 Coder 32B Instruct"}
+      ]
+    },
+    {
+      "id": "qwen3-vl",
+      "name": "Qwen3-VL",
+      "maker": "Alibaba (Qwen)",
+      "country": "CN",
+      "license": "Apache 2.0",
+      "year": 2025,
+      "features": ["vision", "tools", "thinking"],
+      "use": {"alltag": 0.75, "code": 0.6, "bilder": 1.0, "denken": 0.7, "deutsch": 0.75},
+      "de": {
+        "summary": "Spezialist für Bilder: liest Texte aus Fotos, beschreibt Bilder, versteht Tabellen, Screenshots und Diagramme.",
+        "pros": ["Sehr gut beim Lesen von Text in Bildern", "Versteht Screenshots, Rechnungen, Diagramme", "Viele Größen"],
+        "cons": ["Beim reinen Chatten schwächer als Qwen 3.5", "Bilder kosten zusätzlich Rechenzeit"],
+        "ideal": "Fotos, Dokumente und Screenshots auswerten."
+      },
+      "en": {
+        "summary": "Image specialist: reads text from photos, describes pictures, understands tables, screenshots and charts.",
+        "pros": ["Very good at reading text in images", "Understands screenshots, invoices, charts", "Many sizes"],
+        "cons": ["Weaker than Qwen 3.5 at plain chat", "Images cost extra compute time"],
+        "ideal": "Analysing photos, documents and screenshots."
+      },
+      "variants": [
+        {"tag": "qwen3-vl:2b", "params_b": 2, "size_gb": 1.9, "quality": 3.5, "search": "Qwen3-VL 2B"},
+        {"tag": "qwen3-vl:4b", "params_b": 4, "size_gb": 3.3, "quality": 5, "search": "Qwen3-VL 4B"},
+        {"tag": "qwen3-vl:8b", "params_b": 8, "size_gb": 6.2, "quality": 6.5, "search": "Qwen3-VL 8B"},
+        {"tag": "qwen3-vl:30b", "params_b": 30, "active_b": 3, "size_gb": 20, "quality": 7.5, "search": "Qwen3-VL 30B A3B"},
+        {"tag": "qwen3-vl:32b", "params_b": 32, "size_gb": 21, "quality": 8, "search": "Qwen3-VL 32B"}
+      ]
+    },
+    {
+      "id": "llama4",
+      "name": "Llama 4 Scout",
+      "maker": "Meta",
+      "country": "US",
+      "license": "Llama Community",
+      "year": 2025,
+      "features": ["vision", "tools"],
+      "use": {"alltag": 0.9, "code": 0.7, "bilder": 0.85, "denken": 0.7, "deutsch": 0.8},
+      "de": {
+        "summary": "Großes Modell von Meta mit Bildverständnis. Nur für Rechner mit sehr viel Speicher (ab ca. 80 GB).",
+        "pros": ["Versteht Bilder", "Recht schnell für die Größe (MoE)", "Große Community"],
+        "cons": ["Braucht sehr viel Speicher", "Gleich große Qwen-/Gemma-Modelle sind meist besser"],
+        "ideal": "Workstations und Macs mit viel Speicher."
+      },
+      "en": {
+        "summary": "Large Meta model with image understanding. Only for computers with a lot of memory (about 80 GB+).",
+        "pros": ["Understands images", "Fairly fast for its size (MoE)", "Big community"],
+        "cons": ["Needs a lot of memory", "Qwen/Gemma models of similar size are usually better"],
+        "ideal": "Workstations and Macs with lots of memory."
+      },
+      "variants": [
+        {"tag": "llama4:16x17b", "params_b": 109, "active_b": 17, "size_gb": 67, "quality": 7.5, "search": "Llama 4 Scout 17B 16E"}
+      ]
+    },
+    {
+      "id": "granite4",
+      "name": "Granite 4",
+      "maker": "IBM",
+      "country": "US",
+      "license": "Apache 2.0",
+      "year": 2025,
+      "features": ["tools"],
+      "use": {"alltag": 0.75, "code": 0.6, "bilder": 0, "denken": 0.5, "deutsch": 0.6},
+      "de": {
+        "summary": "Kleine, sparsame Modelle von IBM für einfache Aufgaben und schwache Rechner.",
+        "pros": ["Sehr klein und schnell", "Freie Lizenz", "Für Firmen gedacht: sachlich, zuverlässig"],
+        "cons": ["Begrenztes Wissen", "Deutsch nur einfach"],
+        "ideal": "Ältere Laptops, einfache Aufgaben."
+      },
+      "en": {
+        "summary": "Small, frugal IBM models for simple tasks and weak computers.",
+        "pros": ["Very small and fast", "Permissive license", "Built for business: factual, reliable"],
+        "cons": ["Limited knowledge", "Basic German only"],
+        "ideal": "Older laptops, simple tasks."
+      },
+      "variants": [
+        {"tag": "granite4:3b", "params_b": 3, "size_gb": 2.1, "quality": 3.5, "search": "Granite 4.0 Micro"}
+      ]
+    }
+  ]
+}

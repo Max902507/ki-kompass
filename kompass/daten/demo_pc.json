@@ -1,0 +1,10 @@
+{
+  "os": {"family": "windows", "name": "Windows 11", "version": "Build 26100", "arch": "AMD64"},
+  "cpu": {"name": "AMD Ryzen 7 5700X 8-Core Processor", "cores": 8, "threads": 16, "avx2": true},
+  "ram_gb": 32.0,
+  "gpus": [
+    {"name": "NVIDIA GeForce RTX 4060 Ti", "vendor": "NVIDIA", "vram_gb": 8.0, "integrated": false, "unified": false, "source": "demo"}
+  ],
+  "disk_free_gb": 240.0,
+  "disk_path": "C:\\"
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>KI-Kompass – Anleitung</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  :root { --tinte: #1d2433; --grau: #5b6273; --rot: #c8412b; --gruen: #2f7d4f; --papier: #f6f3ec; --linie: #ddd6c8; --blau-hell: #e1edf5; --gelb-hell: #f8ecd2; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, Arial, sans-serif; color: var(--tinte); font-size: 10.6pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 24pt; margin: 0 0 4mm; letter-spacing: -.01em; }
+  h2 { font-size: 16pt; margin: 0 0 3mm; padding-bottom: 2mm; border-bottom: 2px solid var(--tinte); }
+  h3 { font-size: 12pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2.5mm; }
+  .seite { page-break-after: always; break-after: page; }
+  .seite:last-child { page-break-after: auto; break-after: auto; }
+  .titel { height: 255mm; display: flex; flex-direction: column; justify-content: center; }
+  .titel .logo { width: 34mm; height: 34mm; margin-bottom: 8mm; }
+  .titel h1 { font-size: 40pt; margin-bottom: 2mm; }
+  .titel .unter { font-size: 16pt; color: var(--grau); margin-bottom: 14mm; }
+  .titel .inhalt { border-left: 4px solid var(--rot); padding-left: 6mm; font-size: 11.5pt; }
+  .titel .inhalt ol { margin: 2mm 0 0; padding-left: 5mm; }
+  .titel .fuss { margin-top: auto; color: var(--grau); font-size: 9pt; }
+  .kasten { background: var(--papier); border-radius: 3mm; padding: 4mm 5mm; margin: 3mm 0; }
+  .kasten.info { background: var(--blau-hell); }
+  .kasten.warn { background: var(--gelb-hell); }
+  .schritte { counter-reset: n; list-style: none; padding: 0; margin: 2mm 0; }
+  .schritte li { counter-increment: n; position: relative; padding-left: 10mm; margin: 2.2mm 0; }
+  .schritte li::before { content: counter(n); position: absolute; left: 0; top: .2mm; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--tinte); color: #fff; font-weight: 700; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+  .shot { border: 1px solid #c9c2b3; border-radius: 2.5mm; overflow: hidden; margin: 3mm 0; }
+  .shot img { width: 100%; display: block; }
+  .shot.kurz { max-height: 118mm; }
+  .shot.mittel { max-height: 150mm; }
+  .bu { font-size: 8.5pt; color: var(--grau); margin-top: -1.5mm; }
+  code, .befehl { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.5pt; }
+  .befehl { display: block; background: #161b26; color: #e6e1d6; padding: 2.5mm 4mm; border-radius: 2mm; margin: 1.5mm 0 3mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; font-size: 10pt; }
+  th, td { text-align: left; padding: 2mm 2.5mm; border-bottom: 1px solid var(--linie); vertical-align: top; }
+  th { font-size: 9pt; color: var(--grau); }
+  .ampel { display: inline-block; width: 3mm; height: 3mm; border-radius: 50%; margin-right: 1.5mm; vertical-align: -.2mm; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  dl { margin: 0; }
+  dt { font-weight: 700; margin-top: 3mm; }
+  dd { margin: .5mm 0 0; }
+  .faq h3 { margin-top: 4mm; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ Titel -->
+<section class="seite titel">
+  <svg class="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#1d2433" stroke-width="2.5"/><path d="M20 7l5 13h-10z" fill="#c8412b"/><path d="M20 33l-5-13h10z" fill="#1d2433"/><circle cx="20" cy="20" r="2" fill="#fff"/></svg>
+  <h1>KI-Kompass</h1>
+  <div class="unter">Die passende lokale KI für deinen PC – Anleitung für Einsteiger</div>
+  <div class="inhalt">
+    <b>Inhalt</b>
+    <ol>
+      <li>Was ist der KI-Kompass?</li>
+      <li>Vorbereitung: Python installieren</li>
+      <li>KI-Kompass starten</li>
+      <li>Schritt 1 und 2: PC scannen und Ergebnis verstehen</li>
+      <li>Schritt 3: Die Empfehlung</li>
+      <li>Schritt 4: Modelle vergleichen</li>
+      <li>Schritt 5: Installieren</li>
+      <li>Häufige Fragen und Probleme</li>
+      <li>Kleines KI-Wörterbuch</li>
+    </ol>
+  </div>
+  <div class="fuss">Version 1.0.0 · Modell-Daten Stand 12.12.2026 · MIT-Lizenz</div>
+</section>
+
+<!-- ============================================================ 1 + 2 -->
+<section class="seite">
+  <h2>1. Was ist der KI-Kompass?</h2>
+  <p>Eine KI wie ChatGPT kann man auch <b>auf dem eigenen Computer</b> laufen lassen – kostenlos, ohne Internet und ohne dass deine Daten irgendwohin geschickt werden. Das Problem: Es gibt hunderte Modelle in vielen Größen, und nicht jedes läuft auf jedem PC.</p>
+  <p>Der KI-Kompass nimmt dir die Recherche ab:</p>
+  <ol class="schritte">
+    <li><b>Er schaut sich deine Hardware an</b> – Prozessor, Arbeitsspeicher, Grafikkarte, Speicherplatz.</li>
+    <li><b>Er sagt dir, welches Modell am besten passt</b> – und welche Alternativen es gibt.</li>
+    <li><b>Er erklärt die gängigen Modelle</b> mit Stärken und Schwächen in einfachen Worten.</li>
+    <li><b>Er zeigt dir Schritt für Schritt, wie du das Modell installierst</b> – mit LM Studio, Ollama, Jan, GPT4All oder Open WebUI.</li>
+  </ol>
+  <div class="kasten info"><b>Datenschutz:</b> Der KI-Kompass läuft komplett auf deinem Rechner. Es wird nichts hochgeladen, es gibt kein Konto und keine Werbung.</div>
+
+  <h2 style="margin-top:9mm">2. Vorbereitung: Python installieren</h2>
+  <p>Der KI-Kompass ist in der Programmiersprache Python geschrieben. Python ist kostenlos und schnell installiert. Auf vielen Macs und fast allen Linux-Rechnern ist es schon vorhanden.</p>
+  <h3>Windows</h3>
+  <ol class="schritte">
+    <li>Öffne <b>python.org/downloads</b> und klicke auf den gelben Knopf „Download Python 3…“.</li>
+    <li>Starte die heruntergeladene Datei.</li>
+    <li><b>Ganz wichtig:</b> Setze unten im ersten Fenster das Häkchen bei <b>„Add python.exe to PATH“</b>.</li>
+    <li>Klicke auf „Install Now“ und warte, bis „Setup was successful“ erscheint.</li>
+  </ol>
+  <h3>macOS</h3>
+  <p>Öffne <b>python.org/downloads</b>, lade die macOS-Version und installiere sie mit Doppelklick. Alternativ fragt macOS beim ersten Start automatisch, ob die „Befehlszeilenentwickler-Tools“ installiert werden sollen – auch das reicht.</p>
+  <h3>Linux</h3>
+  <p>Python 3 ist meist schon da. Falls nicht: <code>sudo apt install python3</code> (Debian, Ubuntu, Mint) oder <code>sudo dnf install python3</code> (Fedora).</p>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="seite">
+  <h2>3. KI-Kompass starten</h2>
+  <p>Lade den KI-Kompass von GitHub herunter (grüner Knopf <b>„Code“ → „Download ZIP“</b>) und entpacke die ZIP-Datei, z. B. auf den Desktop. Dann:</p>
+  <table>
+    <tr><th style="width:22%">System</th><th>So startest du</th></tr>
+    <tr><td><b>Windows</b></td><td>Doppelklick auf <code>start-windows.bat</code>. Erscheint ein blaues Fenster „Der Computer wurde durch Windows geschützt“, klicke auf „Weitere Informationen“ → „Trotzdem ausführen“.</td></tr>
+    <tr><td><b>macOS</b></td><td>Beim ersten Mal: <b>Rechtsklick</b> auf <code>start-mac.command</code> → „Öffnen“ → nochmal „Öffnen“. Danach reicht ein Doppelklick. Klappt das nicht, öffne das Terminal im Ordner und tippe <code>python3 ki_kompass.py</code>.</td></tr>
+    <tr><td><b>Linux</b></td><td>Terminal im Ordner öffnen und <code>bash start-linux.sh</code> eingeben.</td></tr>
+  </table>
+  <p>Es öffnet sich ein kleines schwarzes Fenster (das ist der KI-Kompass im Hintergrund – bitte offen lassen) und dein Browser zeigt die Startseite:</p>
+  <div class="shot kurz"><img src="bilder/1-start.png" alt="Startseite"></div>
+  <p class="bu">Die Startseite. Oben rechts lässt sich die Sprache auf Englisch umschalten.</p>
+  <div class="kasten">Oben siehst du die fünf Schritte: <b>Scannen → Dein PC → Empfehlung → Modelle vergleichen → Installieren</b>. Du kannst jederzeit oben auf einen Schritt klicken, um zurückzuspringen.</div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="seite">
+  <h2>4. Schritt 1 und 2: PC scannen und Ergebnis verstehen</h2>
+  <p>Klicke auf <b>„PC jetzt scannen“</b>. Nach wenigen Sekunden siehst du, was in deinem Rechner steckt:</p>
+  <div class="shot mittel"><img src="bilder/2-pc.png" alt="Seite Dein PC"></div>
+  <p class="bu">Beispiel-PC aus dem Demo-Modus. Bei dir stehen hier deine eigenen Werte.</p>
+  <ul>
+    <li><b>Die Balken oben</b> fassen zusammen, wie gut dein PC für lokale KI geeignet ist (1 bis 4 Balken).</li>
+    <li><b>Die fünf Karten</b> zeigen System, Prozessor, Arbeitsspeicher, Grafikkarte und freien Speicherplatz. Das <b>?</b> neben einem Begriff erklärt ihn in einfachen Worten.</li>
+    <li><b>„So viel Platz hat eine KI bei dir“</b>: Grün ist der schnelle Grafikspeicher, beige der langsamere Arbeitsspeicher. Je mehr Grün, desto größere Modelle laufen flüssig.</li>
+  </ul>
+  <p>Gelbe Hinweiskästen warnen dich, falls etwas zu beachten ist – zum Beispiel zu wenig Speicherplatz oder ein Prozessor ohne „AVX2“.</p>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="seite">
+  <h2>5. Schritt 3: Die Empfehlung</h2>
+  <p>Klicke auf <b>„Zur Empfehlung“</b>. Ganz oben steht <b>„Unser Tipp für dich“</b> – das stärkste Allround-Modell, das auf deinem PC flüssig läuft.</p>
+  <div class="shot mittel"><img src="bilder/3-tipp.png" alt="Empfehlung"></div>
+  <ul>
+    <li><b>Links</b>: was das Modell kann, warum es empfohlen wird, Vor- und Nachteile.</li>
+    <li><b>Rechts</b>: geschätzte Geschwindigkeit, wo es läuft (Grafikkarte/Prozessor), Download-Größe, Qualität, Hersteller und Lizenz.</li>
+    <li><b>Darunter</b>: eine kleine, schnelle Alternative und – falls möglich – eine stärkere, etwas langsamere.</li>
+    <li><b>„Was möchtest du hauptsächlich machen?“</b>: Wähle Alltag, Programmieren, Bilder & Dokumente, Logik & Mathe oder Deutsche Texte und sieh die drei besten Modelle genau dafür.</li>
+  </ul>
+  <p>Mit <b>„So installierst du es“</b> geht es direkt zur Anleitung.</p>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="seite">
+  <h2>6. Schritt 4: Modelle vergleichen</h2>
+  <p>Hier findest du alle gängigen Modellfamilien – von Qwen und Gemma über gpt-oss, Llama und Mistral bis DeepSeek-R1, Phi-4 und die Programmier-Spezialisten. Jede Familie gibt es in mehreren Größen.</p>
+  <div class="shot mittel"><img src="bilder/4-modelle.png" alt="Modelle vergleichen"></div>
+  <table>
+    <tr><th>Ampel</th><th>Bedeutung</th></tr>
+    <tr><td><span class="ampel" style="background:#2f7d4f"></span><b>Sehr flüssig / Flüssig</b></td><td>Antworten erscheinen schneller, als du lesen kannst.</td></tr>
+    <tr><td><span class="ampel" style="background:#4d7a2a"></span><b>Gut nutzbar</b></td><td>Etwa Lesetempo – angenehm.</td></tr>
+    <tr><td><span class="ampel" style="background:#9a6408"></span><b>Langsam</b></td><td>Funktioniert, braucht aber Geduld.</td></tr>
+    <tr><td><span class="ampel" style="background:#a3261e"></span><b>Sehr langsam / Passt nicht</b></td><td>Nicht empfehlenswert bzw. zu groß für deinen Speicher.</td></tr>
+  </table>
+  <p>Mit den Knöpfen oben filterst du nach Einsatzzweck, mit dem Häkchen <b>„Nur Modelle zeigen, die bei mir laufen“</b> blendest du alles aus, was zu langsam wäre. Ein Klick auf <b>„Wählen“</b> übernimmt die Größe für die Installation.</p>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="seite">
+  <h2>7. Schritt 5: Installieren</h2>
+  <ol class="schritte">
+    <li><b>Programm aussuchen.</b> Für Einsteiger empfehlen wir <b>LM Studio</b> (alles mit der Maus) oder <b>Ollama</b> (am verbreitetsten, ein Befehl). Jan und GPT4All sind weitere einfache Programme, Open WebUI ist für Fortgeschrittene.</li>
+    <li><b>System prüfen.</b> Dein Betriebssystem ist schon ausgewählt. Du kannst es umschalten, z. B. um die Anleitung für einen anderen Rechner zu sehen.</li>
+    <li><b>Anleitung folgen.</b> Jeder Schritt hat eine kurze Erklärung und rechts ein Bild, das zeigt, worauf du klicken musst. Befehle kopierst du mit dem Knopf <b>„Kopieren“</b>. Hake erledigte Schritte ab – der grüne Balken zeigt deinen Fortschritt.</li>
+  </ol>
+  <div class="shot mittel"><img src="bilder/5-install.png" alt="Installationsanleitung"></div>
+  <div class="kasten info">Die Bilder in der Anleitung sind <b>schematische Darstellungen</b>. Die echten Programme sehen etwas anders aus und ändern sich mit Updates – die Knöpfe heißen aber gleich.</div>
+</section>
+
+<!-- ============================================================ 7b Ollama -->
+<section class="seite">
+  <h2>Beispiel: Installation mit Ollama</h2>
+  <p>Bei Ollama brauchst du nach der Installation nur einen einzigen Befehl. Der KI-Kompass setzt dein gewähltes Modell automatisch ein (hier das Modell des Beispiel-PCs):</p>
+  <span class="befehl">ollama run qwen3.5:35b</span>
+  <p>Beim ersten Mal wird das Modell heruntergeladen (je nach Größe einige Minuten), danach kannst du direkt lostippen. Unter Windows und macOS geht es auch ohne Terminal in der Ollama-App: Modell unten rechts auswählen und schreiben.</p>
+  <div class="shot mittel"><img src="bilder/6-ollama.png" alt="Anleitung Ollama"></div>
+  <p>Sind alle Schritte abgehakt, erscheint <b>„Geschafft – deine eigene KI läuft!“</b> mit ein paar Beispielfragen zum Ausprobieren.</p>
+</section>
+
+<!-- ============================================================ 8 FAQ -->
+<section class="seite faq">
+  <h2>8. Häufige Fragen und Probleme</h2>
+  <h3>„Python wurde nicht gefunden“</h3>
+  <p>Python ist nicht installiert oder das Häkchen „Add python.exe to PATH“ fehlte. Installiere Python erneut (Kapitel 2) und setze das Häkchen.</p>
+  <h3>Der Browser öffnet sich nicht</h3>
+  <p>Im schwarzen Fenster steht eine Adresse wie <code>http://127.0.0.1:8765/</code>. Kopiere sie in deinen Browser.</p>
+  <h3>Meine Grafikkarte wird nicht erkannt oder hat „?“ GB</h3>
+  <p>Installiere den aktuellen Grafiktreiber vom Hersteller (NVIDIA, AMD, Intel) und scanne erneut. Bei NVIDIA muss das Programm <code>nvidia-smi</code> vorhanden sein – es kommt mit dem Treiber.</p>
+  <h3>Stimmen die Geschwindigkeiten genau?</h3>
+  <p>Nein, es sind Schätzungen aus Speichergröße und Speichertempo deiner Hardware. Je nach Programm, Treiber und Einstellungen kann die echte Geschwindigkeit abweichen. Für die Auswahl reichen sie aber gut aus.</p>
+  <h3>Welches Modell ist „das beste“?</h3>
+  <p>Das hängt von deinem PC und deinem Zweck ab – genau dafür gibt es den Tipp und die Ansicht „Was möchtest du hauptsächlich machen?“. Faustregel: lieber ein mittleres Modell, das flüssig läuft, als ein großes, auf das du lange warten musst.</p>
+  <h3>Kostet das etwas?</h3>
+  <p>Nein. KI-Kompass, die empfohlenen Programme und die Modelle sind kostenlos. Beachte nur die Lizenzen der Modelle, wenn du sie geschäftlich nutzt (stehen bei jedem Modell dabei).</p>
+  <h3>Wie beende ich den KI-Kompass?</h3>
+  <p>Oben rechts auf <b>„Beenden“</b> klicken – oder das schwarze Fenster schließen.</p>
+  <h3>Ich habe keinen Browser / nur ein Terminal</h3>
+  <p>Starte mit <code>python ki_kompass.py --text</code>. Dann erscheint das Ergebnis direkt im Terminal.</p>
+</section>
+
+<!-- ============================================================ 9 Glossar -->
+<section class="seite">
+  <h2>9. Kleines KI-Wörterbuch</h2>
+  <dl>
+    <dt>Lokale KI</dt><dd>Eine KI, die auf deinem eigenen Computer läuft statt im Internet. Funktioniert offline, deine Daten bleiben bei dir.</dd>
+    <dt>Modell</dt><dd>Die eigentliche „KI“ – eine große Datei mit gelerntem Wissen. Programme wie LM Studio oder Ollama führen sie aus.</dd>
+    <dt>Parameter (z. B. 9b)</dt><dd>„b“ steht für Milliarden (englisch billions). Mehr Parameter = mehr Wissen und Können, aber auch mehr Speicherbedarf.</dd>
+    <dt>MoE (z. B. 35b-a3b)</dt><dd>„Mixture of Experts“: Das Modell ist groß (35 Mrd.), aber pro Wort rechnet nur ein kleiner Teil (3 Mrd.). Dadurch ist es schneller, als seine Größe vermuten lässt.</dd>
+    <dt>Grafikspeicher (VRAM)</dt><dd>Der eigene, sehr schnelle Speicher der Grafikkarte. Der wichtigste Wert für lokale KI.</dd>
+    <dt>Arbeitsspeicher (RAM)</dt><dd>Der normale Speicher des Computers. Springt ein, wenn die Grafikkarte zu klein ist – langsamer, aber es funktioniert.</dd>
+    <dt>Token</dt><dd>Ein Wortteil (ungefähr ¾ Wort). Die Geschwindigkeit wird in Token pro Sekunde gemessen. Ab etwa 10 Token/s liest sich eine Antwort angenehm mit.</dd>
+    <dt>Quantisierung (z. B. Q4_K_M)</dt><dd>Eine Art Komprimierung des Modells. Q4 ist der übliche Kompromiss: deutlich kleiner, kaum schlechter. Die Größen im KI-Kompass beziehen sich darauf.</dd>
+    <dt>Denkmodus (Thinking)</dt><dd>Das Modell „denkt“ vor der Antwort sichtbar nach. Besser bei kniffligen Aufgaben, aber langsamer.</dd>
+    <dt>Versteht Bilder (Vision)</dt><dd>Das Modell kann Fotos, Screenshots oder eingescannte Dokumente lesen und beschreiben.</dd>
+    <dt>Lizenz</dt><dd>Regelt, wofür du ein Modell nutzen darfst. Apache 2.0 und MIT erlauben fast alles, andere Lizenzen (z. B. Gemma, Llama) haben eigene Regeln.</dd>
+  </dl>
+  <div class="kasten" style="margin-top:8mm">KI-Kompass ist Open Source (MIT-Lizenz). Fehler gefunden oder ein Modell fehlt? Die Modell-Liste steht in <code>kompass/daten/modelle.json</code> und lässt sich leicht erweitern.</div>
+</section>
+
+</body>
+</html>
